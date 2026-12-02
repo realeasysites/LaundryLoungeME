@@ -1,6 +1,6 @@
 // routes/admin.js
 // Protected API for viewing and managing leads. Everything here sits behind
-// the adminAuth middleware, mounted in server.js.
+// requireApiAuth, mounted in server.js.
 
 const express = require('express');
 const db = require('../db/database');
@@ -36,7 +36,8 @@ router.patch('/leads/:id', (req, res) => {
   res.json({ ok: true });
 });
 
-// Delete a lead (e.g. spam submissions).
+// Delete a lead (e.g. spam or test submissions). Every submission type this
+// site collects gets a delete path — this is the only one, for inquiries.
 router.delete('/leads/:id', (req, res) => {
   const { id } = req.params;
   const result = db.prepare('DELETE FROM leads WHERE id = ?').run(id);

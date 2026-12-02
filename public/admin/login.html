@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login &mdash; Laundry Lounge</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --teal: #215D85; --teal-dark: #153D59; --amber: #B96A2B; --amber-dark: #93551F;
+    --cream: #F6F3EA; --ink: #1C2126; --line: #ddd3bd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    background: var(--teal-dark);
+    color: var(--ink);
+    padding: 20px;
+  }
+  .card {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 36px 32px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  .mark {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--amber); color: var(--teal-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1.3rem; margin-bottom: 18px;
+  }
+  h1 { font-size: 1.3rem; margin: 0 0 6px; color: var(--teal-dark); }
+  p.sub { margin: 0 0 22px; font-size: 0.9rem; color: #5a6670; }
+  label { display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 6px; color: var(--teal-dark); }
+  input[type="password"] {
+    width: 100%; font-size: 1rem; padding: 11px 12px;
+    border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+    margin-bottom: 16px;
+  }
+  button {
+    width: 100%; background: var(--teal); color: #fff; border: none;
+    border-radius: 999px; padding: 13px; font-size: 1rem; font-weight: 700; cursor: pointer;
+  }
+  button:hover { background: var(--teal-dark); }
+  button:disabled { opacity: 0.7; cursor: default; }
+  .error {
+    display: none; margin-top: 14px; padding: 10px 12px; border-radius: 8px;
+    background: rgba(185, 106, 43, 0.14); color: var(--amber-dark); font-size: 0.88rem; font-weight: 600;
+  }
+  .error.show { display: block; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark">L</div>
+    <h1>Laundry Lounge Admin</h1>
+    <p class="sub">Enter the admin password to view inquiries.</p>
+    <form id="loginForm">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" autofocus required>
+      <button type="submit" id="loginBtn">Log In</button>
+      <div class="error" id="loginError"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const btn = document.getElementById('loginBtn');
+    const errorEl = document.getElementById('loginError');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.classList.remove('show');
+      btn.disabled = true;
+      btn.textContent = 'Checking...';
+
+      try {
+        const res = await fetch('/admin/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: document.getElementById('password').value }),
+        });
+        const data = await res.json();
+
+        if (res.ok && data.ok) {
+          window.location.href = '/admin/';
+        } else {
+          errorEl.textContent = data.error || 'Incorrect password.';
+          errorEl.classList.add('show');
+        }
+      } catch (err) {
+        errorEl.textContent = 'Network error. Please try again.';
+        errorEl.classList.add('show');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Log In';
+      }
+    });
+  </script>
+</body>
+</html>

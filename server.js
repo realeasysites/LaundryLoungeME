@@ -1,14 +1,16 @@
 // server.js
 // Laundry Lounge Laundromat — website + backend.
 // Serves the static site and exposes a small API for inquiry submissions and
-// an admin dashboard for managing incoming leads.
+// a password-protected admin dashboard for managing incoming leads.
 
 require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
+const cookieParser = require('cookie-parser');
 
-const adminAuth = require('./lib/adminAuth');
+const { requirePageAuth, requireApiAuth } = require('./lib/auth');
+const authRouter = require('./routes/auth');
 const inquiriesRouter = require('./routes/inquiries');
 const adminRouter = require('./routes/admin');
 
@@ -22,19 +24,26 @@ app.use(helmet({
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser(process.env.SESSION_SECRET || 'dev-only-insecure-secret-change-me'));
 
-// Admin dashboard (password-only login) — mounted before the public static
-// files so /admin always asks for the password first.
-app.use('/admin/api', adminAuth, adminRouter);
-app.use('/admin', adminAuth, express.static(path.join(__dirname, 'public/admin')));
+// ---------------------------------------------------------------------------
+// Admin area — mounted BEFORE the public static middleware below, so a
+// request for /admin always hits auth first and can never be served as a
+// plain static file by accident. Signed-out API calls get a clean 401;
+// signed-out page loads get sent to the login screen.
+// ---------------------------------------------------------------------------
+app.get('/admin/login', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public/admin/login.html'));
+});
+app.use('/admin/api', authRouter); // POST /admin/api/login, /admin/api/logout — unauthenticated by design
+app.use('/admin/api', requireApiAuth, adminRouter);
+app.use('/admin', requirePageAuth, express.static(path.join(__dirname, 'public/admin'), { extensions: ['html'] }));
 
 // Public site
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 
 // Public API
 app.use('/api', inquiriesRouter);
-
-// Admin dashboard (protected)
 
 app.get('/healthz', (req, res) => res.json({ ok: true }));
 

@@ -4,8 +4,16 @@
    amber (the lounge fireplace) on a warm paper neutral. Fraunces
    carries headlines with real warmth (family-run, not corporate);
    Public Sans is the workhorse body face; IBM Plex Mono marks
-   hours, phone numbers and prices — a small nod to a laundry
-   ticket, this business's own vernacular.
+   hours, phone numbers, machine specs and prices — a small nod to
+   a laundry ticket, this business's own vernacular.
+
+   Template notes (laundromat-specific, not a generic trade-site
+   reskin): a top utility bar surfaces "are you open right now"
+   immediately (the #1 thing a laundromat visitor wants to know);
+   wave dividers mark section transitions as a literal wash/water
+   motif; a 3-step "how delivery works" strip and a machine-specs
+   row give the self-service/delivery side concrete, checkable
+   detail instead of generic service copy.
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,700;9..144,900&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
@@ -118,6 +126,33 @@ textarea:focus-visible {
 
 .btn-block { width: 100%; justify-content: center; }
 
+/* ---------- Utility bar ---------- */
+.utility-bar {
+  background: var(--ink);
+  color: rgba(246, 243, 234, 0.82);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+}
+.utility-bar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 24px;
+}
+.utility-left { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.utility-item { display: inline-flex; align-items: center; gap: 6px; }
+.utility-item svg { flex: none; color: var(--amber); }
+.utility-right { display: flex; align-items: center; gap: 14px; }
+.utility-social {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; color: inherit; opacity: 0.85;
+}
+.utility-social:hover { opacity: 1; color: var(--amber); }
+.utility-phone { color: var(--cream); font-weight: 600; text-decoration: none; }
+.utility-phone:hover { color: var(--amber); }
+
 /* ---------- Header ---------- */
 .site-header {
   position: sticky;
@@ -169,6 +204,12 @@ textarea:focus-visible {
 .main-nav a:hover { opacity: 1; }
 
 .header-cta { display: flex; align-items: center; gap: 14px; }
+.header-social {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1.5px solid var(--line-on-dark); color: var(--cream); flex: none;
+}
+.header-social:hover { border-color: var(--amber); color: var(--amber); }
 .header-phone { display: flex; flex-direction: column; text-decoration: none; color: var(--cream); line-height: 1.2; }
 .header-phone span { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-light); }
 .header-phone strong { font-family: var(--font-mono); font-size: 1.08rem; font-weight: 600; }
@@ -184,7 +225,7 @@ textarea:focus-visible {
 }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; background: var(--teal-dark); color: var(--cream); overflow: hidden; border-bottom: 3px solid var(--amber); }
+.hero { position: relative; background: var(--teal-dark); color: var(--cream); overflow: hidden; }
 .hero-photo { position: absolute; inset: 0; background-size: cover; background-position: center 55%; opacity: 0.28; }
 .hero::after {
   content: "";
@@ -238,6 +279,11 @@ textarea:focus-visible {
 .form-status.ok { background: rgba(44, 106, 99, 0.12); color: var(--teal-dark); }
 .form-status.err { background: rgba(185, 106, 43, 0.14); color: var(--amber-dark); }
 
+/* ---------- Wave dividers (water/wash motif between sections) ---------- */
+.wave { line-height: 0; background: var(--wave-bg, transparent); }
+.wave svg { display: block; width: 100%; height: 44px; }
+.wave path { fill: var(--wave-fill, transparent); }
+
 /* ---------- Section scaffolding ---------- */
 section { padding: 84px 0; }
 .section-head { max-width: 640px; margin-bottom: 44px; }
@@ -263,13 +309,53 @@ section { padding: 84px 0; }
 /* ---------- Services ledger ---------- */
 .service-list { border-top: 2px solid var(--teal); }
 .service-row { display: grid; grid-template-columns: 60px 1.1fr 1.4fr auto; gap: 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line); }
-.service-icon { width: 48px; height: 48px; color: var(--teal); }
+.service-icon-wrap {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(33, 93, 133, 0.1);
+  display: flex; align-items: center; justify-content: center;
+}
+.service-icon { width: 26px; height: 26px; color: var(--teal); }
 .service-row h3 { font-size: 1.4rem; color: var(--teal-dark); }
 .service-row p { font-size: 0.98rem; margin: 0; }
 .service-tag {
   justify-self: end; font-family: var(--font-mono); font-weight: 600; font-size: 0.72rem;
   letter-spacing: 0.05em; text-transform: uppercase; color: var(--amber);
   border: 1.5px solid var(--amber); border-radius: 999px; padding: 6px 14px; white-space: nowrap;
+}
+
+/* ---------- Machine specs strip ---------- */
+.machine-stats {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.machine-stats div {
+  background: var(--white);
+  padding: 18px 20px;
+  text-align: center;
+}
+.machine-stats strong { display: block; font-family: var(--font-mono); font-size: 1.3rem; color: var(--teal-dark); }
+.machine-stats span { display: block; font-size: 0.78rem; color: var(--ink-soft); margin-top: 4px; }
+
+/* ---------- How delivery works (3-step) ---------- */
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; counter-reset: step; }
+.step { position: relative; padding: 28px 22px 24px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; }
+.step-number {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--teal-dark); color: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-weight: 600; font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+.step h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.step p { font-size: 0.94rem; margin: 0; }
+.step-connector {
+  display: none;
 }
 
 /* ---------- Amenity grid ---------- */
@@ -328,6 +414,12 @@ section { padding: 84px 0; }
 .footer-grid h4 { color: var(--cream); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 16px; }
 .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--cream); text-decoration: none; margin-bottom: 14px; }
 .footer-brand .brand-text { font-size: 1.1rem; }
+.footer-social { display: flex; gap: 10px; margin-top: 16px; }
+.footer-social a {
+  width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--line-on-dark); color: var(--cream);
+}
+.footer-social a:hover { border-color: var(--amber); color: var(--amber); }
 .footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .footer-links a { text-decoration: none; color: rgba(246, 243, 234, 0.8); font-size: 0.94rem; }
 .footer-links a:hover { color: var(--cream); }
@@ -341,6 +433,9 @@ section { padding: 84px 0; }
   .amenity-grid { grid-template-columns: 1fr 1fr; }
   .testimonial-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .machine-stats { grid-template-columns: 1fr; }
+  .utility-item.utility-address { display: none; }
 }
 
 @media (max-width: 760px) {
@@ -358,12 +453,15 @@ section { padding: 84px 0; }
     grid-template-columns: 44px 1fr;
     grid-template-areas: "icon title" "icon desc" "tag  tag";
   }
-  .service-icon { grid-area: icon; width: 36px; height: 36px; }
+  .service-icon-wrap { grid-area: icon; width: 40px; height: 40px; }
+  .service-icon { width: 20px; height: 20px; }
   .service-row h3 { grid-area: title; }
   .service-row p { grid-area: desc; }
   .service-tag { grid-area: tag; justify-self: start; margin-top: 10px; }
   .amenity-grid { grid-template-columns: 1fr 1fr; }
   section { padding: 56px 0; }
+  .utility-bar .wrap { padding: 7px 20px; }
+  .utility-left { gap: 12px; }
 }
 
 .mobile-nav { display: none; flex-direction: column; background: var(--teal-dark); border-top: 1px solid var(--line-on-dark); }
