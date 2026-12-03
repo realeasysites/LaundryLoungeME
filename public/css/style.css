@@ -244,7 +244,7 @@ textarea:focus-visible {
 
 /* ---------- Hero ---------- */
 .hero { position: relative; background: var(--teal-dark); color: var(--cream); overflow: hidden; }
-.hero-photo { position: absolute; inset: 0; background-size: cover; background-position: center 55%; opacity: 0.28; overflow: hidden; }
+.hero-photo { position: absolute; inset: 0; background-size: cover; background-position: center 55%; overflow: hidden; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
 @media (max-width: 760px) {
   /* Mobile: skip the autoplay video to save data — the div's own
