@@ -12,6 +12,7 @@ const cookieParser = require('cookie-parser');
 const { requirePageAuth, requireApiAuth } = require('./lib/auth');
 const authRouter = require('./routes/auth');
 const inquiriesRouter = require('./routes/inquiries');
+const bookingsRouter = require('./routes/bookings');
 const adminRouter = require('./routes/admin');
 
 const app = express();
@@ -44,6 +45,7 @@ app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] })
 
 // Public API
 app.use('/api', inquiriesRouter);
+app.use('/api', bookingsRouter);
 
 app.get('/healthz', (req, res) => res.json({ ok: true }));
 

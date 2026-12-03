@@ -72,6 +72,65 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Show "Business Name" field only for commercial bookings
+  const bookServiceType = document.getElementById('book_service_type');
+  const bookBusinessNameField = document.getElementById('bookBusinessNameField');
+  if (bookServiceType && bookBusinessNameField) {
+    bookServiceType.addEventListener('change', () => {
+      bookBusinessNameField.hidden = bookServiceType.value !== 'commercial';
+    });
+  }
+
+  // Book-a-drop-off form submission. If Clover is configured server-side,
+  // the response includes a checkoutUrl to redirect the browser to for
+  // payment; if not, the booking is saved as "reserve now, pay in person."
+  const bookingForm = document.getElementById('bookingForm');
+  const bookingStatusEl = document.getElementById('bookingStatus');
+  const bookingSubmitBtn = document.getElementById('bookingSubmit');
+
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      bookingStatusEl.className = 'form-status';
+      bookingStatusEl.textContent = '';
+
+      const formData = new FormData(bookingForm);
+      const payload = Object.fromEntries(formData.entries());
+
+      bookingSubmitBtn.disabled = true;
+      bookingSubmitBtn.textContent = 'Submitting...';
+
+      try {
+        const res = await fetch('/api/booking', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        if (res.ok && data.ok) {
+          if (data.paymentRequired && data.checkoutUrl) {
+            window.location.href = data.checkoutUrl;
+            return;
+          }
+          bookingStatusEl.textContent = data.message || "You're booked!";
+          bookingStatusEl.classList.add('show', 'ok');
+          bookingForm.reset();
+          bookBusinessNameField.hidden = true;
+        } else {
+          bookingStatusEl.textContent = data.error || 'Something went wrong. Please call us instead.';
+          bookingStatusEl.classList.add('show', 'err');
+        }
+      } catch (err) {
+        bookingStatusEl.textContent = 'Network error. Please call or text (207) 616-3426.';
+        bookingStatusEl.classList.add('show', 'err');
+      } finally {
+        bookingSubmitBtn.disabled = false;
+        bookingSubmitBtn.textContent = 'Reserve Drop-Off';
+      }
+    });
+  }
+
   // ---------- Chat widget: simple built-in FAQ, no external AI service ----------
   // Edit the text below any time — this is the whole "brain" of the widget.
   const FAQ = [

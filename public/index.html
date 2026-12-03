@@ -39,10 +39,11 @@
     </a>
     <nav class="main-nav" aria-label="Primary">
       <a href="#services">Services</a>
+      <a href="#book">Book Online</a>
       <a href="#commercial">Commercial</a>
       <a href="#community">Community</a>
       <a href="#reviews">Reviews</a>
-      <a href="#location">Hours &amp; Location</a>
+      <a href="#location">Hours</a>
     </nav>
     <div class="header-cta">
       <a class="header-social" href="https://www.facebook.com/LaundryLoungeLaundromat/" target="_blank" rel="noopener" aria-label="Laundry Lounge on Facebook">
@@ -60,6 +61,7 @@
   </div>
   <div class="mobile-nav" id="mobileNav">
     <a href="#services">Services</a>
+    <a href="#book">Book Online</a>
     <a href="#commercial">Commercial</a>
     <a href="#community">Community</a>
     <a href="#reviews">Reviews</a>
@@ -72,7 +74,11 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="quote" style="padding:0;">
-    <div class="hero-photo" style="background-image:url('images/exterior-sign.jpg');"></div>
+    <div class="hero-photo" style="background-image:url('video/hero-poster.jpg');">
+      <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" poster="video/hero-poster.jpg">
+        <source src="video/hero-washers-web.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="wrap">
       <div>
         <p class="hero-eyebrow">Family-Owned &middot; Winslow, Maine &middot; Since 2018</p>
@@ -214,6 +220,92 @@
           <h3>Folded &amp; Delivered</h3>
           <p>Neatly folded (or pressed, for dry cleaning) and dropped back off — no trip to the laundromat required.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOOK A DROP-OFF ============ -->
+  <section id="book">
+    <div class="wrap book-grid">
+      <div>
+        <p class="section-eyebrow">Book Online</p>
+        <h2>Reserve Your Drop-Off</h2>
+        <p>Pick a date and a rough time window, tell us the service, and you're on the schedule. If online payment is turned on, you can pay right now — otherwise we'll collect payment when you drop off.</p>
+        <ul class="about-list">
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            No waiting on hold — book in under a minute
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            We text you the moment your laundry is ready
+          </li>
+        </ul>
+      </div>
+
+      <div class="quote-card" id="booking-form">
+        <h2>Schedule a Drop-Off</h2>
+        <p class="quote-sub">We'll confirm by text before your drop-off window.</p>
+        <form id="bookingForm" novalidate>
+          <div class="field honeypot">
+            <label for="book_company_website">Leave this field empty</label>
+            <input type="text" id="book_company_website" name="company_website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="book_name">Name</label>
+              <input type="text" id="book_name" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="book_phone">Phone</label>
+              <input type="tel" id="book_phone" name="phone" required autocomplete="tel">
+            </div>
+          </div>
+          <div class="field">
+            <label for="book_email">Email (optional, for a receipt)</label>
+            <input type="email" id="book_email" name="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="book_service_type">Service</label>
+            <select id="book_service_type" name="service_type" required>
+              <option value="">Choose one&hellip;</option>
+              <option value="wash-dry-fold">Wash, Dry &amp; Fold</option>
+              <option value="dry-cleaning">Dry Cleaning</option>
+              <option value="commercial">Commercial Account</option>
+            </select>
+          </div>
+          <div class="field" id="bookBusinessNameField" hidden>
+            <label for="book_business_name">Business Name</label>
+            <input type="text" id="book_business_name" name="business_name" autocomplete="organization">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="book_date">Drop-off Date</label>
+              <input type="date" id="book_date" name="dropoff_date" required>
+            </div>
+            <div class="field">
+              <label for="book_window">Time Window</label>
+              <select id="book_window" name="dropoff_window" required>
+                <option value="">Choose one&hellip;</option>
+                <option value="morning">Morning (6&ndash;10 AM)</option>
+                <option value="midday">Midday (10 AM&ndash;2 PM)</option>
+                <option value="afternoon">Afternoon (2&ndash;6 PM)</option>
+                <option value="evening">Evening (6&ndash;9 PM)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="book_address">Pickup Address (if you'd also like delivery)</label>
+            <input type="text" id="book_address" name="address" autocomplete="street-address">
+          </div>
+          <div class="field">
+            <label for="book_notes">Anything else we should know?</label>
+            <textarea id="book_notes" name="notes"></textarea>
+          </div>
+          <button type="submit" class="btn btn-teal btn-block" id="bookingSubmit">Reserve Drop-Off</button>
+          <p class="field-hint">Prefer to talk it through? Call or text (207) 616-3426.</p>
+          <div class="form-status" id="bookingStatus" role="status"></div>
+        </form>
       </div>
     </div>
   </section>
